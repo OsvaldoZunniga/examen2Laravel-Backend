@@ -13,7 +13,8 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = User::with('role')->whereNull('deleted_at')->latest()->paginate(10);
+
+        $users = User::with('role')->withTrashed()->latest()->paginate(10);
 
         return response()->json([
             'message' => 'Listado de usuarios',
@@ -110,7 +111,7 @@ class UserController extends Controller
 
     public function restore(User $user)
     {
-        if (! $user->trashed()) {
+        if (!$user->trashed()) {
             return response()->json([
                 'message' => 'Usuario no encontrado o no está eliminado.',
             ], 404);
