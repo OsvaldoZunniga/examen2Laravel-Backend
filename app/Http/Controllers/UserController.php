@@ -14,7 +14,7 @@ class UserController extends Controller
     public function index()
     {
 
-        $users = User::with('role')->withTrashed()->latest()->paginate(10);
+        $users = User::with('role')->whereNull('deleted_at')->latest()->paginate(10);
 
         return response()->json([
             'message' => 'Listado de usuarios',
@@ -122,6 +122,15 @@ class UserController extends Controller
         return response()->json([
             'message' => 'Usuario reactivado correctamente.',
             'data' => $user->fresh()->load('role'),
+        ], 200);
+    }
+    public function inactive()
+    {
+        $user = User::onlyTrashed()->latest()->paginate(10);
+
+        return response()->json([
+            'message' => 'Listado de usuarios inactivos',
+            'data' => $user,
         ], 200);
     }
 }

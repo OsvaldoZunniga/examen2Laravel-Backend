@@ -33,7 +33,9 @@ Route::patch('courses/{course}/restore', [CourseController::class, 'restore'])
             'message' => 'Usuario no encontrado.',
         ], 404);
     }); */
-
+// api.php (Backend)
+Route::get('users/inactive', [UserController::class, 'inactive'])
+    ->middleware(['auth:sanctum']);
 Route::apiResource('users', UserController::class)
     ->middleware('auth:sanctum')
     ->middlewareFor('index', 'can:viewAny,App\Models\User')
@@ -41,6 +43,7 @@ Route::apiResource('users', UserController::class)
     ->middlewareFor('store', 'can:create,App\Models\User')
     ->middlewareFor('update', 'can:update,user')
     ->middlewareFor('destroy', 'can:delete,user')
+    //->middlewareFor('inactive', 'can:viewInactive,App\Models\User')
     ->missing(function (Request $request) {
         return response()->json([
             'message' => 'Usuario no encontrado.',
